@@ -1,0 +1,14 @@
+#!/bin/sh
+
+TARGET_DIR=${1:-.}
+
+echo "Running Pretty-PHP formatter..."
+pretty-php format "$TARGET_DIR"
+
+echo "Running PHP-CS-Fixer..."
+php-cs-fixer fix "$TARGET_DIR" --allow-risky=yes
+
+echo "Running PHPCS..."
+phpcs --standard=PSR12 "$TARGET_DIR"
+
+echo "Done."

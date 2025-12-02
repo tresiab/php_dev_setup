@@ -1,0 +1,40 @@
+composer.json tells Composer (PHP's dependancy manager, same as Python's pip) that your projects depends on the illuminate/database package, version 11.x.
+
+composer.json is similar to requirements.txt
+
+Key Differences
+===============
+Feature                 Python requirements.txt                         PHP composer.json
+Format                  plain text                                      JSON
+Dependency types        single (dev/prod optional via separate file)    "require" vs "require-dev"
+Version constraints     ==, >=, <=                                      ^, ~, >=, exact version
+Autoloading             manual  P                                       SR-4 autoload built-in
+Metadata                none                                            project name, scripts, license, etc.
+Lock file               optional (requirements.txt can be frozen)       composer.lock mandatory for exact versions
+
+
+You need vlucas/phpdotenv
+-------------------------
+Something to read the .env inside PHP
+
+
+You need PSR-4 autoloading
+--------------------------
+PSR-4 autoloading is a standard way for PHP to automatically load your classes
+without writing any require or include statements.
+
+So instead of this:
+require 'src/Controllers/HomeController.php';
+
+Modern PHP projects do this:
+use App\Controllers\HomeController;
+
+…and PHP will automatically find and load the file for you.
+
+
+You want symfony/var-dumper in dev
+----------------------------------
+It gives you:
+dump($var);
+dd($var);
+Useful during development
